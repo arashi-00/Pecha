@@ -18,7 +18,6 @@ from pecha.presentation.qt import (
     QFont,
     QFontDatabase,
     QLabel,
-    QLinearGradient,
     QPainter,
     QPen,
     QPointF,
@@ -74,11 +73,11 @@ class SplashScreen(QWidget):
         self.progress_bar.setTextVisible(False)
         self.progress_bar.setGeometry(110, 360, 460, 8)
         self.progress_bar.setStyleSheet(
-            "QProgressBar { background: #2a3038; border: none; border-radius: 4px; }"
-            "QProgressBar::chunk { background: #e0a94a; border-radius: 4px; }"
+            "QProgressBar { background: #1c0508; border: none; border-radius: 4px; }"
+            "QProgressBar::chunk { background: #dc2626; border-radius: 4px; }"
         )
         self.stage_label = QLabel("Starting…", self)
-        self.stage_label.setStyleSheet("color: #c8c2b4; font-size: 11px;")
+        self.stage_label.setStyleSheet("color: #b08a8a; font-size: 11px;")
         self.stage_label.setGeometry(110, 372, 460, 20)
         self.stage_label.setAlignment(Qt.AlignmentFlag.AlignLeft)
 
@@ -153,19 +152,12 @@ class SplashScreen(QWidget):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
         rect = QRectF(self.rect())
-        gradient = QLinearGradient(rect.topLeft(), rect.bottomRight())
-        gradient.setColorAt(0.0, QColor("#0d1015"))
-        gradient.setColorAt(0.55, QColor("#161b22"))
-        gradient.setColorAt(1.0, QColor("#202730"))
+        # Pitch black, with the faintest blood-dark falloff behind the eyes.
+        gradient = QRadialGradient(340, 165, 420)
+        gradient.setColorAt(0.0, QColor("#120304"))
+        gradient.setColorAt(0.6, QColor("#050101"))
+        gradient.setColorAt(1.0, QColor("#000000"))
         painter.fillRect(rect, gradient)
-
-        # Subtle light behind the owl.
-        halo = QRadialGradient(340, 170, 190)
-        halo.setColorAt(0.0, QColor(224, 169, 74, 44))
-        halo.setColorAt(1.0, QColor(224, 169, 74, 0))
-        painter.setBrush(halo)
-        painter.setPen(Qt.PenStyle.NoPen)
-        painter.drawEllipse(QRectF(150, -20, 380, 380))
 
         self._draw_owl(painter)
 
@@ -180,11 +172,11 @@ class SplashScreen(QWidget):
         font.setPointSize(30)
         font.setWeight(QFont.Weight.DemiBold)
         painter.setFont(font)
-        painter.setPen(QColor("#f5e9d2"))
+        painter.setPen(QColor("#f8e8e8"))
         painter.drawText(QRectF(0, 272, 680, 52), Qt.AlignmentFlag.AlignCenter, APP_NAME_BANGLA)
         tagline = QFont("Noto Sans", 10)
         painter.setFont(tagline)
-        painter.setPen(QColor("#8e969f"))
+        painter.setPen(QColor("#9a6b6b"))
         painter.drawText(
             QRectF(0, 318, 680, 24),
             Qt.AlignmentFlag.AlignCenter,
@@ -193,64 +185,98 @@ class SplashScreen(QWidget):
         painter.end()
 
     def _draw_owl(self, painter: QPainter) -> None:
+        """Scary hunter owl: outline-only face and two glowing red eyes.
+
+        No body, no branch — in pitch black the outline and eyes are all
+        that exists, staring straight at the viewer. The eye glow pulses
+        via the existing _glow animation (static when reduced motion).
+        """
         cx, cy = 340, 168
-        # Branch
-        painter.setPen(QPen(QColor("#3a2c20"), 7, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
-        painter.drawLine(220, 268, 470, 268)
-        # Body
-        body = QRadialGradient(cx, cy + 16, 105)
-        body.setColorAt(0.0, QColor("#5c4630"))
-        body.setColorAt(1.0, QColor("#2b2119"))
-        painter.setBrush(body)
-        painter.setPen(QPen(QColor("#201913"), 2))
-        painter.drawEllipse(QRectF(cx - 78, cy - 52, 156, 170))
-        # Ear tufts
-        painter.setBrush(QColor("#3a2c20"))
-        painter.setPen(Qt.PenStyle.NoPen)
-        left_tuft = QPolygonF(
-            [QPointF(cx - 72, cy - 34), QPointF(cx - 92, cy - 80), QPointF(cx - 36, cy - 58)]
-        )
-        right_tuft = QPolygonF(
-            [QPointF(cx + 72, cy - 34), QPointF(cx + 92, cy - 80), QPointF(cx + 36, cy - 58)]
-        )
-        painter.drawPolygon(left_tuft)
-        painter.drawPolygon(right_tuft)
-        # Wings
-        painter.setBrush(QColor("#33261c"))
-        painter.drawEllipse(QRectF(cx - 92, cy - 6, 38, 104))
-        painter.drawEllipse(QRectF(cx + 54, cy - 6, 38, 104))
-        # Eye discs
         glow = self._glow
-        for offset in (-39, 39):
-            disc = QRadialGradient(cx + offset, cy - 8, 38)
-            disc.setColorAt(0.0, QColor(255, 224, 138, int(255 * glow)))
-            disc.setColorAt(0.55, QColor(232, 174, 64, int(230 * glow)))
-            disc.setColorAt(1.0, QColor(150, 96, 24, int(150 * glow)))
-            painter.setBrush(disc)
-            painter.setPen(QPen(QColor("#1c1510"), 2))
-            painter.drawEllipse(QRectF(cx + offset - 36, cy - 44, 72, 72))
-            # Pupil
-            painter.setBrush(QColor("#11100e"))
-            painter.setPen(Qt.PenStyle.NoPen)
-            painter.drawEllipse(QRectF(cx + offset - 13, cy - 21, 26, 26))
-            painter.setBrush(QColor(255, 255, 255, 200))
-            painter.drawEllipse(QRectF(cx + offset - 5, cy - 16, 7, 7))
-        # Beak
-        painter.setBrush(QColor("#c58a34"))
+
+        # Faint blood-red aura behind the whole head.
+        aura = QRadialGradient(cx, cy - 6, 215)
+        aura.setColorAt(0.0, QColor(220, 38, 38, int(64 * glow)))
+        aura.setColorAt(1.0, QColor(220, 38, 38, 0))
+        painter.setBrush(aura)
         painter.setPen(Qt.PenStyle.NoPen)
+        painter.drawEllipse(QRectF(cx - 215, cy - 190, 430, 380))
+
+        # Angular face outline: sharp ear tufts, flat brow ridge, pointed chin.
+        outline = QPolygonF(
+            [
+                QPointF(cx - 158, cy - 118),
+                QPointF(cx - 172, cy - 6),
+                QPointF(cx - 124, cy + 94),
+                QPointF(cx - 58, cy + 146),
+                QPointF(cx, cy + 164),
+                QPointF(cx + 58, cy + 146),
+                QPointF(cx + 124, cy + 94),
+                QPointF(cx + 172, cy - 6),
+                QPointF(cx + 158, cy - 118),
+                QPointF(cx + 78, cy - 92),
+                QPointF(cx, cy - 104),
+                QPointF(cx - 78, cy - 92),
+            ]
+        )
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        painter.setPen(
+            QPen(QColor("#b91c1c"), 5, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap)
+        )
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+        painter.drawPolygon(outline)
+
+        # Heavy hunter brow: thick lines from the outline sloping down-in.
+        painter.setPen(
+            QPen(QColor("#991b1b"), 15, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap)
+        )
+        painter.drawLine(cx - 156, cy - 68, cx - 28, cy - 30)
+        painter.drawLine(cx + 156, cy - 68, cx + 28, cy - 30)
+
+        # Glowing red eyes, pupils locked forward.
+        for offset in (-72, 72):
+            ex, ey = cx + offset, cy - 14
+            # Outer glow breathing with the animation.
+            eye_glow = QRadialGradient(ex, ey, 72)
+            eye_glow.setColorAt(0.0, QColor(255, 60, 48, int(150 * glow)))
+            eye_glow.setColorAt(0.55, QColor(220, 38, 38, int(80 * glow)))
+            eye_glow.setColorAt(1.0, QColor(220, 38, 38, 0))
+            painter.setBrush(eye_glow)
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.drawEllipse(QRectF(ex - 72, ey - 72, 144, 144))
+            # Iris
+            iris = QRadialGradient(ex, ey - 6, 40)
+            iris.setColorAt(0.0, QColor("#ff6b5e"))
+            iris.setColorAt(0.55, QColor("#dc2626"))
+            iris.setColorAt(1.0, QColor("#450a0a"))
+            painter.setBrush(iris)
+            painter.setPen(QPen(QColor("#fca5a5"), 2))
+            painter.drawEllipse(QRectF(ex - 37, ey - 37, 74, 74))
+            # Pupil staring straight ahead.
+            painter.setBrush(QColor("#000000"))
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.drawEllipse(QRectF(ex - 12, ey - 12, 24, 24))
+            # Cold glint.
+            painter.setBrush(QColor(255, 255, 255, 170))
+            painter.drawEllipse(QRectF(ex - 5, ey - 6, 7, 7))
+
+        # Hollow beak outline.
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        painter.setPen(
+            QPen(
+                QColor("#b91c1c"),
+                4,
+                Qt.PenStyle.SolidLine,
+                Qt.PenCapStyle.RoundCap,
+                Qt.PenJoinStyle.RoundJoin,
+            )
+        )
         painter.drawPolygon(
             QPolygonF(
                 [
-                    QPointF(cx - 9, cy + 20),
-                    QPointF(cx + 9, cy + 20),
-                    QPointF(cx, cy + 38),
+                    QPointF(cx - 15, cy + 44),
+                    QPointF(cx + 15, cy + 44),
+                    QPointF(cx, cy + 68),
                 ]
             )
         )
-        # Chest speckles
-        painter.setBrush(QColor("#6b5238"))
-        for row in range(3):
-            for column in range(3):
-                painter.drawEllipse(
-                    QRectF(cx - 30 + column * 22, cy + 66 + row * 18, 7, 7)
-                )

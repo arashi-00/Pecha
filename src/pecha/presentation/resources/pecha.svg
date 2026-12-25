@@ -1,33 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="42%" r="60%">
-      <stop offset="0" stop-color="#202730"/>
-      <stop offset="1" stop-color="#0d1015"/>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0" stop-color="#1a0508"/>
+      <stop offset="1" stop-color="#000000"/>
     </radialGradient>
-    <radialGradient id="eye" cx="50%" cy="45%" r="55%">
-      <stop offset="0" stop-color="#ffe08a"/>
-      <stop offset="0.6" stop-color="#e8ae40"/>
-      <stop offset="1" stop-color="#966018"/>
+    <radialGradient id="eye" cx="50%" cy="42%" r="58%">
+      <stop offset="0" stop-color="#ff6b5e"/>
+      <stop offset="0.55" stop-color="#dc2626"/>
+      <stop offset="1" stop-color="#450a0a"/>
+    </radialGradient>
+    <radialGradient id="aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#dc2626" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#dc2626" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="512" height="512" rx="96" fill="url(#bg)"/>
-  <circle cx="256" cy="230" r="150" fill="#e0a94a" opacity="0.10"/>
-  <path d="M175 170 L140 90 L215 125 Z" fill="#3a2c20"/>
-  <path d="M337 170 L372 90 L297 125 Z" fill="#3a2c20"/>
-  <ellipse cx="256" cy="270" rx="118" ry="145" fill="#3a2c20"/>
-  <ellipse cx="190" cy="280" rx="30" ry="90" fill="#2b2119"/>
-  <ellipse cx="322" cy="280" rx="30" ry="90" fill="#2b2119"/>
-  <circle cx="212" cy="232" r="57" fill="url(#eye)" stroke="#1c1510" stroke-width="4"/>
-  <circle cx="300" cy="232" r="57" fill="url(#eye)" stroke="#1c1510" stroke-width="4"/>
-  <circle cx="212" cy="232" r="21" fill="#11100e"/>
-  <circle cx="300" cy="232" r="21" fill="#11100e"/>
-  <circle cx="222" cy="222" r="6" fill="#ffffff" opacity="0.85"/>
-  <circle cx="310" cy="222" r="6" fill="#ffffff" opacity="0.85"/>
-  <path d="M244 285 L268 285 L256 312 Z" fill="#c58a34"/>
-  <g fill="#6b5238">
-    <circle cx="228" cy="350" r="6"/><circle cx="256" cy="352" r="6"/><circle cx="284" cy="350" r="6"/>
-    <circle cx="240" cy="374" r="6"/><circle cx="272" cy="374" r="6"/>
-  </g>
-  <path d="M120 446 L392 446" stroke="#5a4329" stroke-width="14" stroke-linecap="round"/>
+  <ellipse cx="256" cy="255" rx="210" ry="190" fill="url(#aura)"/>
+  <!-- face outline: angular tufts, heavy hunter brow, pointed chin -->
+  <path d="M138 84 L126 292 Q150 380 256 404 Q362 380 386 292 L374 84 L302 140 L256 126 L210 140 Z"
+        fill="none" stroke="#b91c1c" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- brow shadow-lines -->
+  <path d="M140 196 L240 238" stroke="#7f1d1d" stroke-width="15" stroke-linecap="round"/>
+  <path d="M372 196 L272 238" stroke="#7f1d1d" stroke-width="15" stroke-linecap="round"/>
+  <!-- eyes -->
+  <circle cx="203" cy="268" r="44" fill="#dc2626" stroke="#fca5a5" stroke-width="2.5" opacity="0.95"/>
+  <circle cx="309" cy="268" r="44" fill="#dc2626" stroke="#fca5a5" stroke-width="2.5" opacity="0.95"/>
+  <circle cx="203" cy="268" r="15" fill="#000000"/>
+  <circle cx="309" cy="268" r="15" fill="#000000"/>
+  <circle cx="196" cy="260" r="4.5" fill="#ffffff" opacity="0.8"/>
+  <circle cx="302" cy="260" r="4.5" fill="#ffffff" opacity="0.8"/>
+  <!-- beak: small hollow V -->
+  <path d="M238 330 L274 330 L256 356 Z" fill="none" stroke="#b91c1c" stroke-width="7" stroke-linejoin="round"/>
 </svg>

@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="docs/assets/pecha-hero.svg" alt="পেঁচা (Pecha) — See every pixel. Prove every number." width="100%">
+  <img src="docs/assets/pecha-hero.svg" alt="পেঁচা (Pecha) — See every pixel. Prove every number. — it watches in the dark" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://github.com/arashi-00/Pecha"><img alt="Version" src="https://img.shields.io/badge/version-2.0.0-818cf8?style=for-the-badge"></a>
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-proprietary%20source--visible-34d399?style=for-the-badge"></a>
-  <img alt="Python" src="https://img.shields.io/badge/Python-%E2%89%A5%203.11-38bdf8?style=for-the-badge">
-  <img alt="Platform" src="https://img.shields.io/badge/platform-Linux%20x86_64%20%7C%20aarch64-fbbf24?style=for-the-badge">
-  <img alt="Telemetry" src="https://img.shields.io/badge/telemetry-none-94a3b8?style=for-the-badge">
+  <a href="https://github.com/arashi-00/Pecha"><img alt="Version" src="https://img.shields.io/badge/version-2.0.0-dc2626?style=for-the-badge"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-proprietary%20source--visible-111111?style=for-the-badge"></a>
+  <img alt="Python" src="https://img.shields.io/badge/Python-%E2%89%A5%203.11-b91c1c?style=for-the-badge">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Linux%20x86_64%20%7C%20aarch64-450a0a?style=for-the-badge">
+  <img alt="Telemetry" src="https://img.shields.io/badge/telemetry-none-262626?style=for-the-badge">
 </p>
 
 <p align="center">
