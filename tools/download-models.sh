@@ -19,7 +19,13 @@ if [ -f "$OUT" ]; then
     echo "YuNet already present: $OUT"
 else
     echo "Downloading YuNet face detector (Apache-2.0)..."
-    curl -L --fail -o "$OUT" "$URL"
+    if ! curl -L --fail --retry 2 --max-time 90 -o "$OUT" "$URL"; then
+        echo "Download failed. Fetch it manually instead:"
+        echo "  $URL"
+        echo "  -> save as $OUT"
+        rm -f "$OUT"
+        exit 1
+    fi
     echo "Saved: $OUT"
     sha256sum "$OUT" 2>/dev/null || shasum -a 256 "$OUT"
 fi
