@@ -1,0 +1,12 @@
+#!/bin/sh
+# Convenience shim: ./pecha launches Pecha (sets up .venv on first run).
+# Resolve our own location even when invoked by bare name via PATH
+# ($0 == "pecha", where dirname is "." and would point at the caller's cwd).
+case "$0" in
+    */*) SELF="$0" ;;
+    *) SELF="$(command -v "$0" 2>/dev/null || printf '%s' "$0")" ;;
+esac
+# Resolve symlinks where possible (readlink -f is GNU/BSD-portable enough here;
+# fall back to the unresolved path).
+RESOLVED="$(readlink -f "$SELF" 2>/dev/null || printf '%s' "$SELF")"
+exec "$(dirname "$RESOLVED")/launch-pecha.sh" "$@"

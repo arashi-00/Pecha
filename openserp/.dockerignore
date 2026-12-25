@@ -1,0 +1,21 @@
+.git
+.gitignore
+
+.release/
+docs/*.md
+*.md
+testdata/
+
+openserp
+openserp.exe
+bin/
+dist/
+*.tgz
+*.tar
+
+# Local caches
+.gocache/
+.gomodcache/
+.tmp-gocache
+.tmpcache/
+

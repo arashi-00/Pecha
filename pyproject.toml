@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pecha"
+version = "2.0.0"
+description = "পেঁচা (Pecha) — non-destructive, numerically faithful, project-based image inspection"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Pecha Project" }]
+dependencies = [
+  "numpy>=1.26",
+  "Pillow>=10.0",
+  "jsonschema>=4.18",
+  "tifffile>=2023.7",
+  "pypng>=0.20220715",
+]
+
+[project.optional-dependencies]
+qt = ["PySide6>=6.6"]
+tests = ["pytest>=8", "pytest-qt>=4", "cryptography>=42"]
+ml = ["onnxruntime>=1.16"]
+# <5: OpenCV 5 removed CascadeClassifier and the bundled Haar cascade XML
+# files that the Facial panel's automatic detector relies on.
+opencv = ["opencv-python-headless>=4.8,<5"]
+facial = []
+workflows = []
+# AES-256-GCM encryption of the biometric gallery at rest.
+biometric = ["cryptography>=42"]
+# ANN vector search for web-search candidates (numpy fallback when absent).
+vector = ["faiss-cpu>=1.8"]
+
+[project.gui-scripts]
+pecha = "pecha.app:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "C90", "S"]
+ignore = ["S101", "S603", "S607"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+files = ["src/pecha/domain", "src/pecha/application"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["pecha"]
+omit = ["*/tests/*"]

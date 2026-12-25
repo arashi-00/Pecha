@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-pecha-project">
+    <comment>Pecha project</comment>
+    <comment xml:lang="bn">পেঁচা প্রকল্প</comment>
+    <glob pattern="*.pechaproj"/>
+    <magic priority="60">
+      <match value="&quot;format&quot;: &quot;pecha.project&quot;" type="string" offset="0:4096"/>
+    </magic>
+  </mime-type>
+</mime-info>

@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+# Nested Go engine repo (openserp/): built binary is local; its own
+# .gitignore covers it there. Track Pecha-side changes at this level.
+openserp/openserp
+
+# Local model weights (see Models/README.md) — never commit weights
+Models/*.onnx
+# Sample/tool outputs
+report.json
+*.log
+logs.txt

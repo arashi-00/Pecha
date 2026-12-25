@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Pecha
+Name[bn]=পেঁচা
+GenericName=Image Inspector
+Comment=Non-destructive, numerically faithful, project-based image inspection
+Exec=pecha %f
+Icon=pecha
+Terminal=false
+Categories=Graphics;Science;Education;
+MimeType=application/x-pecha-project;
+StartupNotify=true
+StartupWMClass=Pecha
